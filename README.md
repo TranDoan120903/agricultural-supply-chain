@@ -2,45 +2,45 @@
 
 **Blockchain Solutions for a Secure and Transparent Agricultural Supply Chain**
 
-Nền tảng truy xuất nguồn gốc nông sản sử dụng công nghệ **Blockchain** kết hợp **Trợ Lý AI** để đảm bảo tính minh bạch, an toàn và không thể thay đổi của dữ liệu chuỗi cung ứng nông nghiệp.
+An agricultural product traceability platform using **Blockchain** technology combined with an **AI Assistant** to ensure transparency, security, and immutability of agricultural supply chain data.
 
 ---
 
-## ✨ Tính Năng Chính
+## ✨ Key Features
 
 ### 🔗 Blockchain Dashboard
 
-- **Thống kê thời gian thực:** Tổng số khối, giao dịch, sản phẩm, chứng nhận
-- **Trình duyệt khối (Block Explorer):** Xem chi tiết từng khối, Merkle Root, Gas
-- **Trình duyệt giao dịch:** Tìm kiếm, lọc theo hành động/trạng thái/sản phẩm
-- **Danh sách Validator:** Stake, Uptime, Reputation, Blocks Validated
+- **Real-time Statistics:** Total blocks, transactions, products, certifications
+- **Block Explorer:** View details of each block, Merkle Root, Gas
+- **Transaction Browser:** Search and filter by action/status/product
+- **Validator List:** Stake, Uptime, Reputation, Blocks Validated
 
-### 📦 Truy Xuất Nguồn Gốc Sản Phẩm
+### 📦 Product Traceability
 
-- **9 giai đoạn chuỗi cung ứng:** Thu Hoạch → Chế Biến → Đóng Gói → Vận Chuyển → Lưu Kho → Kiểm Định → Chứng Nhận → Giao Hàng → Bán Lẻ
-- **Timeline trực quan:** Hiển thị toàn bộ hành trình sản phẩm
-- **Dữ liệu môi trường:** Nhiệt độ, độ ẩm tại mỗi giai đoạn
-- **Chứng nhận số:** GlobalG.A.P., VietGAP, Organic, HACCP, ISO 22000
+- **9 Supply Chain Stages:** Harvesting → Processing → Packaging → Shipping → Warehousing → Inspection → Certification → Delivery → Retail
+- **Visual Timeline:** Display the entire product journey
+- **Environmental Data:** Temperature and humidity at each stage
+- **Digital Certifications:** GlobalG.A.P., VietGAP, Organic, HACCP, ISO 22000
 
-### ⛓️ Smart Contracts (Blockchain Thực)
+### ⛓️ Smart Contracts (Real Blockchain)
 
-- **ProductRegistry.sol** — Đăng ký sản phẩm lên blockchain (immutable record)
-- **SupplyChainTracker.sol** — Ghi nhận & xác minh sự kiện chuỗi cung ứng
-- **MetaMask Wallet** — Ký giao dịch, xác thực người dùng
-- **Hardhat Local Node** — Môi trường dev blockchain local
-- **Deploy lên Testnet** — Polygon Amoy / Sepolia
+- **ProductRegistry.sol** — Register products on the blockchain (immutable record)
+- **SupplyChainTracker.sol** — Record & verify supply chain events
+- **MetaMask Wallet** — Sign transactions, authenticate users
+- **Hardhat Local Node** — Local blockchain dev environment
+- **Testnet Deployment** — Polygon Amoy / Sepolia
 
-### 🤖 Trợ Lý AI Tích Hợp
+### 🤖 Integrated AI Assistant
 
-- **Phân tích sản phẩm:** Tra cứu thông tin chi tiết từng sản phẩm
-- **Đánh giá chất lượng:** Phân tích điểm chất lượng và đề xuất cải thiện
-- **Giám sát giao dịch:** Theo dõi giao dịch gần đây, phát hiện bất thường
-- **Cảnh báo môi trường:** Phát hiện nhiệt độ/độ ẩm vượt ngưỡng
-- **Phân tích bảo mật:** Giải thích cơ chế blockchain bảo vệ dữ liệu
+- **Product Analysis:** Look up detailed information for each product
+- **Quality Assessment:** Analyze quality scores and suggest improvements
+- **Transaction Monitoring:** Track recent transactions, detect anomalies
+- **Environmental Alerts:** Detect temperature/humidity threshold violations
+- **Security Analysis:** Explain how blockchain mechanisms protect data
 
 ---
 
-## 🛠 Công Nghệ Sử Dụng
+## 🛠 Technology Stack
 
 | Layer          | Technology                               |
 | -------------- | ---------------------------------------- |
@@ -53,136 +53,136 @@ Nền tảng truy xuất nguồn gốc nông sản sử dụng công nghệ **Bl
 
 ---
 
-## 🚀 Cài Đặt & Chạy
+## 🚀 Installation & Setup
 
-### Yêu cầu
+### Prerequisites
 
 - Node.js 20+
 - pnpm
-- PostgreSQL (hoặc Neon Serverless)
+- PostgreSQL (or Neon Serverless)
 - MetaMask browser extension
 
-### Bước 1: Cài đặt dependencies
+### Step 1: Install Dependencies
 
 ```bash
 # Clone repository
 git clone <repo-url>
 cd blockchain-project
 
-# Cài đặt tất cả dependencies
+# Install all dependencies
 pnpm install
 ```
 
-### Bước 2: Cấu hình môi trường
+### Step 2: Configure Environment
 
 ```bash
-# Cấu hình biến môi trường
+# Set up environment variables
 cp .env.example .env
-# Sửa DATABASE_URL trong .env (PostgreSQL connection string)
+# Edit DATABASE_URL in .env (PostgreSQL connection string)
 ```
 
-### Bước 3: Khởi tạo Database
+### Step 3: Initialize Database
 
 ```bash
-# Tạo migration và generate Prisma Client
+# Create migration and generate Prisma Client
 pnpm prisma migrate dev --name init
 pnpm prisma generate
 
-# Seed dữ liệu mẫu vào PostgreSQL
+# Seed sample data into PostgreSQL
 npx tsx prisma/seed.ts
 ```
 
-### Bước 4: Chạy Fullstack (3 Terminal)
+### Step 4: Run Fullstack (3 Terminals)
 
-Mở **3 terminal** riêng biệt:
+Open **3 separate terminals**:
 
 ```bash
 # ============ Terminal 1: Hardhat Local Blockchain ============
 npx hardhat node
-# → Hardhat node chạy tại http://127.0.0.1:8545
-# → Tạo 20 tài khoản test với 10000 ETH mỗi tài khoản
+# → Hardhat node running at http://127.0.0.1:8545
+# → Creates 20 test accounts with 10000 ETH each
 
 # ============ Terminal 2: Deploy Smart Contracts ============
 npx hardhat run scripts/deploy.ts --network localhost
 # → Deploy ProductRegistry + SupplyChainTracker
-# → Seed 2 sản phẩm mẫu + 3 sự kiện chuỗi cung ứng
-# → In ra contract addresses
+# → Seed 2 sample products + 3 supply chain events
+# → Prints contract addresses
 
 # ============ Terminal 3: Next.js Dev Server ============
 pnpm dev
-# → Mở http://localhost:3000
+# → Open http://localhost:3000
 ```
 
-### Bước 5: Kết Nối MetaMask
+### Step 5: Connect MetaMask
 
-1. Mở **MetaMask** → Settings → Networks → **Add Network (Thủ công)**
-2. Nhập thông tin Hardhat Local:
+1. Open **MetaMask** → Settings → Networks → **Add Network (Manual)**
+2. Enter Hardhat Local details:
    - **Network Name:** `Hardhat Localhost`
    - **RPC URL:** `http://127.0.0.1:8545`
    - **Chain ID:** `31337`
    - **Currency Symbol:** `ETH`
-3. **Import tài khoản test** từ Terminal 1 (copy private key của Account #0)
-4. Vào tab **Contracts** trên Dashboard → Connect Wallet
-5. **Đăng ký sản phẩm** & **Ghi sự kiện** lên blockchain thật!
+3. **Import test account** from Terminal 1 (copy private key of Account #0)
+4. Go to the **Contracts** tab on the Dashboard → Connect Wallet
+5. **Register products** & **Record events** on the real blockchain!
 
 ---
 
-## 🧪 Chạy Unit Test Smart Contracts
+## 🧪 Run Smart Contract Unit Tests
 
 ```bash
-# Chạy toàn bộ test (9 tests)
+# Run all tests (9 tests)
 npx hardhat test
 
-# Chạy test + gas report
+# Run tests + gas report
 REPORT_GAS=true npx hardhat test
 ```
 
 ---
 
-## 🌐 Deploy Lên Testnet (Polygon Amoy / Sepolia)
+## 🌐 Deploy to Testnet (Polygon Amoy / Sepolia)
 
 ```bash
-# 1. Thêm PRIVATE_KEY vào .env
+# 1. Add PRIVATE_KEY to .env
 # PRIVATE_KEY=your_wallet_private_key_here
 
-# 2. Deploy lên Polygon Amoy
+# 2. Deploy to Polygon Amoy
 npx hardhat run scripts/deploy.ts --network polygonAmoy
 
-# 3. Deploy lên Sepolia
+# 3. Deploy to Sepolia
 npx hardhat run scripts/deploy.ts --network sepolia
 
-# 4. Cập nhật contract addresses trong src/lib/web3.ts
+# 4. Update contract addresses in src/lib/web3.ts
 # (NEXT_PUBLIC_PRODUCT_REGISTRY_ADDRESS, NEXT_PUBLIC_SUPPLY_CHAIN_TRACKER_ADDRESS)
 ```
 
 ---
 
-## 📊 Cấu Trúc Dữ Liệu
+## 📊 Data Structure
 
 ```
-validators          → Người xác minh mạng blockchain
-blocks              → Khối blockchain (Merkle Tree)
-transactions        → Giao dịch chuỗi cung ứng (có chữ ký số)
-products            → Sản phẩm nông sản (8 danh mục)
-supply_chain_events → Sự kiện trong chuỗi cung ứng
-blockchain_stats    → Thống kê tổng hợp
+validators          → Blockchain network validators
+blocks              → Blockchain blocks (Merkle Tree)
+transactions        → Supply chain transactions (with digital signatures)
+products            → Agricultural products (8 categories)
+supply_chain_events → Supply chain events
+blockchain_stats    → Aggregated statistics
 ```
 
 ---
 
 ## 🔌 API Endpoints
 
-| Endpoint                              | Mô tả                        |
-| ------------------------------------- | ---------------------------- |
-| `GET /api/blockchain-stats`           | Thống kê blockchain          |
-| `GET /api/blocks?page=&limit=`        | Danh sách khối               |
-| `GET /api/blocks/:index`              | Chi tiết khối                |
-| `GET /api/transactions?filters`       | Danh sách giao dịch          |
-| `GET /api/transactions/:id`           | Chi tiết giao dịch           |
-| `GET /api/products?search=&category=` | Danh sách sản phẩm           |
-| `GET /api/products/:id`               | Chi tiết sản phẩm + timeline |
-| `GET /api/validators`                 | Danh sách validator          |
-| `POST /api/ai-agent`                  | Trợ lý AI phân tích dữ liệu  |
+| Endpoint                              | Description                |
+| ------------------------------------- | -------------------------- |
+| `GET /api/blockchain-stats`           | Blockchain statistics      |
+| `GET /api/blocks?page=&limit=`        | List blocks                |
+| `GET /api/blocks/:index`              | Block details              |
+| `GET /api/transactions?filters`       | List transactions          |
+| `GET /api/transactions/:id`           | Transaction details        |
+| `GET /api/products?search=&category=` | List products              |
+| `GET /api/products/:id`               | Product details + timeline |
+| `GET /api/validators`                 | List validators            |
+| `POST /api/ai-agent`                  | AI Assistant data analysis |
 
 ---
 
@@ -191,7 +191,7 @@ blockchain_stats    → Thống kê tổng hợp
 ### ProductRegistry.sol
 
 ```solidity
-// Đăng ký sản phẩm nông sản (immutable record)
+// Register agricultural product (immutable record)
 registerProduct(productId, name, category, origin, farmName, farmerId, harvestDate)
 getProduct(productId) → Product
 productExists(productId) → bool
@@ -202,36 +202,36 @@ getFarmerProducts(address) → string[]
 ### SupplyChainTracker.sol
 
 ```solidity
-// Ghi nhận sự kiện chuỗi cung ứng (9 giai đoạn)
+// Record supply chain events (9 stages)
 recordEvent(productId, action, location, responsibleParty, temperature, humidity, notes) → bytes32
-verifyEvent(productId, stepIndex)                 // Chỉ Verifier mới được xác minh
+verifyEvent(productId, stepIndex)                 // Only Verifier can verify
 getProductEvents(productId) → SupplyChainEvent[]
 getSupplyChainEvent(productId, stepIndex) → SupplyChainEvent
 ```
 
 ### Dashboard Tabs
 
-| Tab              | Mô tả                                     |
+| Tab              | Description                               |
 | ---------------- | ----------------------------------------- |
-| Tổng Quan        | Blockchain stats + latest blocks          |
-| Khối (Blocks)    | Block Explorer                            |
-| Giao Dịch        | Transaction Browser + Filter              |
-| Sản Phẩm         | Product Traceability Timeline             |
+| Overview         | Blockchain stats + latest blocks          |
+| Blocks           | Block Explorer                            |
+| Transactions     | Transaction Browser + Filter              |
+| Products         | Product Traceability Timeline             |
 | Validators       | Stake, Uptime, Reputation                 |
 | **Contracts** 🆕 | **MetaMask + Register + Record + Verify** |
-| **AI Agent** 🤖  | Chat phân tích chuỗi cung ứng             |
+| **AI Agent** 🤖  | Supply chain analysis chat                |
 
 ---
 
 ## 🤖 AI Agent
 
-AI Agent sử dụng engine phân tích **rule-based** kết hợp với dữ liệu thực từ blockchain để:
+The AI Agent uses a **rule-based** analysis engine combined with real blockchain data to:
 
-- Phân tích hành trình sản phẩm
-- Phát hiện bất thường (anomaly detection)
-- Đánh giá điều kiện môi trường
-- Đề xuất cải thiện chất lượng
-- Giải thích cơ chế bảo mật blockchain
+- Analyze product journeys
+- Perform anomaly detection
+- Assess environmental conditions
+- Suggest quality improvements
+- Explain blockchain security mechanisms
 
 ---
 
